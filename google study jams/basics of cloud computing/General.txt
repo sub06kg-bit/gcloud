@@ -1,0 +1,121 @@
+Machine series	vCPU limit	Memory limit
+N4	80	640 GB
+N2	80	864 GB
+N2D	96	768 GB
+N1	96	624 GB
+
+Generation	Intel	AMD	Arm
+4th generation machine series	N4, C4, X4, M4, A4	C4D, G4, H4D (Preview)	C4A, A4X
+3rd generation machine series	C3, H3, Z3, M3, A3	C3D	N/A
+2nd generation machine series	N2, E2, C2, M2, A2, G2	N2D, C2D, T2D, E2	T2A
+
+Within each release level, gcloud CLI commands are organized into a nested hierarchy of command groups, each of which represents a product or feature of Google Cloud or its functional subgroups.
+
+For example:
+
+Command group	Description
+gcloud compute	Commands related to Compute Engine in general availability
+gcloud compute instances	Commands related to Compute Engine instances in general availability
+gcloud beta compute	Commands related to Compute Engine in Beta
+gcloud alpha app	Commands related to managing App Engine deployments in Alpha
+
+Suppressing prompting, writing to the terminal, and logging
+The --quiet option (also, -q) for the gcloud CLI disables all interactive prompts when running gcloud CLI commands and is useful for scripting. If input is needed, defaults are used. If there isn't a default, an error is raised.
+To suppress printing of command output to standard output and standard error in the terminal, use the --no-user-output-enabled option.
+To adjust verbosity of logs, specify a verbosity level (debug, info, warning, error, critical, or none) using the --verbosity option.
+
+Determining output structure
+By default, when a gcloud CLI command returns a list of resources, the resources are pretty-printed to standard output. To produce more meaningful output, the format, filter, and projection options allow you to fine-tune your output.
+To define just the format of your output, use the --format option to produce a tabulated or flattened version of your output (for interactive display) or a machine-readable version of the output (json, csv, yaml, value).
+To format a list of keys that select resource data values, use projections. To further refine your output to criteria you define, use filter.
+To familiarize yourself with filter and format functionality, you can complete a quick interactive tutorial by clicking Open in Cloud Shell.
+
+Use of stdout and stderr
+The output of successful gcloud CLI commands is written to stdout. All other types of responses—prompts, warnings, and errors—are written to stderr. Do not script against responses written to stderr because these responses aren't stable.
+For guidelines on handling output, refer to the Scripting guide.
+
+Prompting
+To protect against unintended destructive actions, the gcloud CLI confirms your intentions before executing commands such as gcloud projects delete.
+You might be prompted when additional information is needed. For example you will be asked to choose a zone when you create a Compute Engine virtual machine instance using gcloud compute instances create test-instance.
+To disable prompting, use the --quiet option.
+Do not script against the wording of prompts because the wording can change.
+
+Connect to VMs
+To connect to a VM, complete the steps in one of the following tabs.
+Console
+gcloud
+OpenSSH client
+Connect to VMs using SSH-in-browser from the Google Cloud console, by doing the following:
+In the Google Cloud console, go to the VM instances page.
+Go to VM instances
+In the list of virtual machine instances, click SSH in the row of the instance that you want to connect to.
+
+Use operating system (OS) images to create boot disks for your virtual machine (VM) instances. You can use one of the following OS image types:
+Public OS images are provided and maintained by Google, open source communities, and third-party vendors. By default, all Google Cloud projects have access to these OS images and can use them to create VM instances.
+Custom OS images are available only to your Google Cloud project. You can create a custom OS image from boot disks and other images. Then, use the custom OS image to create VM instances.
+
+Region.Regions are collections of zones. Zones have high-bandwidth, low-latency network connections to other zones in the same region. In order to deploy fault-tolerant applications that have high availability, Google recommends deploying applications across multiple zones and multiple regions. This helps protect against unexpected failures of components, up to and including a single zone or region.
+Choose regions that make sense for your scenario. For example, if you only have customers in the US, or if you have specific needs that require your data to live in the US, it makes sense to store your resources in zones in the us-central1 region or zones in the us-east1 region.
+
+Zone.A zone is a deployment area within a region. The fully-qualified name for a zone is made up of <region>-<zone>. For example, the fully qualified name for zone a in region us-central1 is us-central1-a.
+Depending on how widely you want to distribute your resources, create compute instances across multiple zones in multiple regions for redundancy.
+
+Release level	Label	Description
+General Availability	None	Commands are considered fully stable and available for production use. For advance notice of changes to commands that break current functionality, see the release notes.
+Beta	beta	Commands are functionally complete, but could still have some outstanding issues. Breaking changes to these commands can be made without notice.
+Alpha	alpha	Commands are in early release and may change without notice.
+
+Compute Engine can also attach local SSDs. Local SSDs are physically attached to the server hosting the virtual machine instance to which they are mounted. This tight coupling offers superior performance, with very high input/output operations per second (IOPS) and very low latency compared to persistent disks.
+Local SSD performance offers:
+Less than 1 ms of latency
+Up to 680,000 read IOPs and 360,000 write IOPs
+
+Google Cloud lets you create or select a health check when you complete the load balancer's backend configuration in the Google Cloud console.
+You can also create a health check independently of load balancer configuration in the Google Cloud console. This is useful if you need to create your health check first, or if you need to use a health check for multiple load balancers. You can create a health check using the Google Cloud console, the Google Cloud CLI, or the REST APIs.
+
+
+Additional flags for HTTP, HTTPS, and HTTP/2 health checks
+In addition to the common flags and port specification, you can use the following optional flags for HTTP, HTTPS, and HTTP/2 health checks. This example creates an HTTP health check named hc-http-port-80 using port 80 with default interval, timeout, and health threshold criteria.
+
+
+
+gcloud compute health-checks create HTTP_PROTOCOL hc-http-port-80 \
+    COMMON_FLAGS \
+    PORT_SPECIFICATION \
+    --host=HOST \
+    --proxy-header=PROXY_HEADER \
+    --request-path=REQUEST_PATH \
+    --response=RESPONSE
+HTTP_PROTOCOL: Can be http (HTTP/1.1 without TLS), https (HTTP/1.1 with TLS), or http2 (HTTP/2 with TLS).
+COMMON_FLAGS: Defines the common flags. See Creation procedure.
+PORT_SPECIFICATION: Defines the port specification using one of the Port specification flags.
+HOST lets you provide a Host HTTP header. If omitted, the IP address of the load balancer's forwarding rule is used.
+PROXY_HEADER must be one of NONE or PROXY_V1. If omitted, Google Cloud uses NONE. The value of PROXY_V1 adds the header PROXY UNKNOWN\r\n.
+REQUEST_PATH specifies the URL path that Google Cloud uses when sending health check requests. If omitted, the health check request is sent to /.
+RESPONSE defines an optional expected response. Response strings must follow these rules:
+The response string must consist of ASCII letters, numbers, and spaces.
+The response string can be up to 1,024 characters long.
+Wildcard matching is not supported.
+Content-based checking does not support inversion; for example, operators such as ! in HAProxy are not supported.
+If Google Cloud finds the expected response string anywhere in the first 1,024 bytes of the received response body, and if the HTTP status is 200 (OK), the probe is considered successful.
+The --request-path and --response flags modify the success criteria for the health check probe.
+Additional flags for SSL and TCP health checks
+In addition to the common flags and port specification, you can use the following optional flags for SSL and TCP health checks. This example creates a TCP health check named hc-tcp-3268 using port 3268 with default interval, timeout, and health threshold criteria.
+gcloud compute health-checks create tcp hc-tcp-3268 \
+    COMMON_FLAGS \
+    PORT_SPECIFICATION \
+    --proxy-header=PROXY_HEADER \
+    --request=REQUEST_STRING \
+    --response=RESPONSE_STRING
+The protocol can be tcp (in this example) or ssl.
+COMMON_FLAGS: Defines the common flags. See Creation procedure.
+PORT_SPECIFICATION: Defines the port specification using one of the Port specification flags.
+PROXY_HEADER must be one of NONE or PROXY_V1. If omitted, Google Cloud uses NONE. The value of PROXY_V1 adds the header PROXY UNKNOWN\r\n.
+REQUEST_STRING: You can provide a string, up to 1,024 ASCII characters long, to send once the TCP or SSL session has been established.
+RESPONSE_STRING: You can provide a string, up to 1,024 ASCII characters long, for the expected response.
+The --request and --response flags modify the success criteria for the health check probe. If you use the --response flag, either by itself or in conjunction with the --request flag, the response returned must exactly match the expected response string.
+
+Install the Google Cloud CLI. After installation, initialize the Google Cloud CLI by running the following command:
+
+gcloud init
+

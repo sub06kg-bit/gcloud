@@ -1,0 +1,195 @@
+GSP070
+Google Cloud self-paced labs logo
+
+Overview
+App Engine allows developers to focus on doing what they do best, writing code. The App Engine standard environment is based on container instances running on Google's infrastructure. Containers are preconfigured with one of several available runtimes, and each runtime also includes libraries that support App Engine Standard APIs. For many applications, the standard environment runtimes and libraries might be all you need.
+
+App Engine offers you a choice between two Go language environments. Both environments have the same code-centric developer workflow, scale quickly and efficiently to handle increasing demand, and enable you to use Google’s proven serving technology to build your web, mobile and IoT applications quickly and with minimal operational overhead. While the two environments have a lot in common, they differ in a few important ways.
+
+The App Engine standard environment makes it easy to build and deploy an application that runs reliably under heavy load and with large amounts of data. Your application runs within its own secure, reliable environment that is independent of the hardware, operating system, or physical location of the server. It supports Go 1.11.
+
+The App Engine flexible environment is based on Compute Engine and automatically scales your app up and down while balancing the load.
+
+This hands-on lab shows you how to create a small App Engine application that displays a short message.
+
+What you'll do
+Download an application
+Test the application
+Deploy the application
+Setup and requirements
+Before you click the Start Lab button
+Read these instructions. Labs are timed and you cannot pause them. The timer, which starts when you click Start Lab, shows how long Google Cloud resources are made available to you.
+
+This hands-on lab lets you do the lab activities in a real cloud environment, not in a simulation or demo environment. It does so by giving you new, temporary credentials you use to sign in and access Google Cloud for the duration of the lab.
+
+To complete this lab, you need:
+
+Access to a standard internet browser (Chrome browser recommended).
+Note: Use an Incognito (recommended) or private browser window to run this lab. This prevents conflicts between your personal account and the student account, which may cause extra charges incurred to your personal account.
+Time to complete the lab—remember, once you start, you cannot pause a lab.
+Note: Use only the student account for this lab. If you use a different Google Cloud account, you may incur charges to that account.
+How to start your lab and sign in to the Google Cloud console
+Click the Start Lab button. If you need to pay for the lab, a dialog opens for you to select your payment method. On the left is the Lab Details pane with the following:
+
+The Open Google Cloud console button
+Time remaining
+The temporary credentials that you must use for this lab
+Other information, if needed, to step through this lab
+Click Open Google Cloud console (or right-click and select Open Link in Incognito Window if you are running the Chrome browser).
+
+The lab spins up resources, and then opens another tab that shows the Sign in page.
+
+Tip: Arrange the tabs in separate windows, side-by-side.
+
+Note: If you see the Choose an account dialog, click Use Another Account.
+If necessary, copy the Username below and paste it into the Sign in dialog.
+
+"Username"
+Copied!
+You can also find the Username in the Lab Details pane.
+
+Click Next.
+
+Copy the Password below and paste it into the Welcome dialog.
+
+"Password"
+Copied!
+You can also find the Password in the Lab Details pane.
+
+Click Next.
+
+Important: You must use the credentials the lab provides you. Do not use your Google Cloud account credentials.
+Note: Using your own Google Cloud account for this lab may incur extra charges.
+Click through the subsequent pages:
+
+Accept the terms and conditions.
+Do not add recovery options or two-factor authentication (because this is a temporary account).
+Do not sign up for free trials.
+After a few moments, the Google Cloud console opens in this tab.
+
+Note: To access Google Cloud products and services, click the Navigation menu or type the service or product name in the Search field. Navigation menu icon and Search field
+Activate Cloud Shell
+Cloud Shell is a virtual machine that is loaded with development tools. It offers a persistent 5GB home directory and runs on the Google Cloud. Cloud Shell provides command-line access to your Google Cloud resources.
+
+Click Activate Cloud Shell Activate Cloud Shell icon at the top of the Google Cloud console.
+
+Click through the following windows:
+
+Continue through the Cloud Shell information window.
+Authorize Cloud Shell to use your credentials to make Google Cloud API calls.
+When you are connected, you are already authenticated, and the project is set to your Project_ID, PROJECT_ID. The output contains a line that declares the Project_ID for this session:
+
+Your Cloud Platform project in this session is set to "PROJECT_ID"
+gcloud is the command-line tool for Google Cloud. It comes pre-installed on Cloud Shell and supports tab-completion.
+
+(Optional) You can list the active account name with this command:
+gcloud auth list
+Copied!
+Click Authorize.
+Output:
+
+ACTIVE: *
+ACCOUNT: "ACCOUNT"
+
+To set the active account, run:
+    $ gcloud config set account `ACCOUNT`
+(Optional) You can list the project ID with this command:
+gcloud config list project
+Copied!
+Output:
+
+[core]
+project = "PROJECT_ID"
+Note: For full documentation of gcloud, in Google Cloud, refer to the gcloud CLI overview guide.
+Set the region for the project
+gcloud config set compute/region "filled in at lab start"
+Copied!
+Task 1. Enable Google App Engine Admin API
+The App Engine Admin API enables developers to provision and manage their App Engine Applications.
+
+In the left menu, click APIs & Services > Library.
+The navigation path to the Library option.
+
+Type "App Engine Admin API" in search box.
+Click App Engine Admin API.
+The highlighted Google App Engine Admin API result.
+
+Click Enable(If required).
+The Enable button highlighted
+
+Task 2. Download the Hello World app
+There is a simple Hello World app for Go that you can use to quickly get a feel for deploying an app to Google Cloud. Follow these steps to download Hello World to your Google Cloud instance.
+
+Open a Cloud Shell session and enter the following command to clone the Hello World sample app repository:
+git clone https://github.com/GoogleCloudPlatform/golang-samples.git
+Copied!
+Go to the directory that contains the sample code:
+cd golang-samples/appengine/go11x/helloworld
+Copied!
+Task 3. Deploy your app
+To deploy your app to App Engine, run the following command from within the root directory of your application where the app.yaml file is located:
+sudo apt-get install google-cloud-sdk-app-engine-go
+gcloud app deploy
+Copied!
+Enter the number that represents your region:
+Sample output:
+
+Creating App Engine application in project [qwiklabs-gcp-58a2268dafa9e708] and region [asia-south1]....done.
+Services to deploy:
+descriptor:      [/home/gcpstaging8142_student/helloworld/app.yaml]
+source:          [/home/gcpstaging8142_student/helloworld]
+target project:  [qwiklabs-gcp-58a2268dafa9e708]
+target service:  [default]
+target version:  [20171117t080909]
+target url:      [https://qwiklabs-gcp-58a2268dafa9e708.appspot.com]
+Do you want to continue (Y/n)?
+Enter Y to confirm the deployment of service when prompted.
+Sample output:
+
+Beginning deployment of service [default]...
+Some files were skipped. Pass `--verbosity=info` to see which ones.
+You may also view the gcloud log file, found at
+[/tmp/tmp.4CytrNBIMQ/logs/2017.11.17/08.06.15.720314.log].
+╔════════════════════════════════════════════════════════════╗
+╠═ Uploading 2 files to Google Cloud Storage                ═╣
+╚════════════════════════════════════════════════════════════╝
+File upload done.
+Updating service [default]...done.
+Waiting for operation [apps/qwiklabs-gcp-58a2268dafa9e708/operations/27b6d801-9018-4a86-b8c0-6082f78fb09f] to complete...done.
+Updating service [default]...done.
+Deployed service [default] to [https://qwiklabs-gcp-58a2268dafa9e708.appspot.com]
+
+You can stream logs from the command line by running:
+  $ gcloud app logs tail -s default
+
+To view your application in the web browser run:
+  $ gcloud app browse
+Task 4. View your application
+To launch your browser, enter the following command:
+gcloud app browse
+Copied!
+Then click on the link it provides.
+Sample output, note your link will be different:
+
+"Hello, World!" displayed on a web page.
+
+Your application is deployed and you can read the short message in your browser.
+
+Click Check my progress to verify the objective.
+
+Deploy your app.
+Task 5. Test your knowledge
+Test your knowledge about Google cloud Platform by taking our quiz. (Please select multiple correct options if necessary.)
+
+
+Which of the following runtimes for GO are supported in App Engine standard environment?
+
+Go 1.9
+
+Go 1.6
+
+Go 1.11
+
+Go 1.8
+
+Congratulations!

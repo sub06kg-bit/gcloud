@@ -1,0 +1,204 @@
+GSP883
+Google Cloud self-paced labs logo
+
+Overview
+This lab provides an introduction to the AppSheet, which let's you quickly get started with building applications.
+
+In this lab, you use AppSheet to create a basic application to create and manage your personal contacts. You start by connecting to a simple spreadsheet that serves as your data source, and create views to read and update the contact information through the app.
+
+What you'll do
+In this lab, you perform the following tasks:
+
+Sign in to AppSheet using your Google account.
+Create an app using the AppSheet UI by starting with a Google sheet as a data source.
+Preview the app's functionality using the live preview feature in the AppSheet UI.
+Modify some of the existing contact data using the app.
+Add a new person's contact information using the app.
+Verify that the newly added and modified data is present in the underlying Google sheet.
+Setup and requirements
+Before you click the Start Lab button
+Read these instructions. Labs are timed and you cannot pause them. The timer, which starts when you click Start Lab, shows how long lab resources are made available to you.
+
+This hands-on lab lets you do the lab activities in a real cloud environment, not in a simulation or demo environment. It does so by giving you new, temporary credentials that you use to sign in and access AppSheet for the duration of the lab.
+
+What you need
+To complete this lab, you need:
+
+Access to a standard internet browser (Chrome browser recommended).
+Time to complete the lab.
+Note: Use an Incognito or private browser window to run this lab. This avoids conflicts between your personal account and the student account.
+How to start your lab and sign in to Appsheet
+When ready, click Start Lab.
+
+The Lab Details pane appears with the temporary credentials that you must use to sign in to Appsheet for this lab.
+
+If you need to pay for the lab, a dialog opens for you to select your payment method.
+
+Note: If you use other credentials, you will get errors or incur charges.
+Click Open AppSheet.
+
+The lab spins up resources, and then opens another tab that shows the Sign in page.
+
+Tip: Arrange the tabs in separate windows, side-by-side.
+
+Sign in with Google.
+
+If necessary, copy the Username below and paste it into the Sign in dialog.
+
+"Username"
+Copied!
+Click Next.
+
+Copy the Password below and paste it into the Welcome dialog.
+
+"Password"
+Copied!
+Click Next.
+
+Click I Understand to accept the terms.
+
+Click Continue to accept Google AppSheet's policy and terms.
+
+On the AppSheet consent page, click Allow. This allows AppSheet access to the Google Drive folders associated with your Google Cloud Skills Boost account.
+
+You are now signed in to AppSheet.
+
+If necessary, close the Tell us about you so we can make better recommendations dialog to view the AppSheet MyApps page.
+
+The MyApps page is empty since you do not yet have any apps.
+
+Task 1. Create your first AppSheet app
+There are 3 ways you can build your app using AppSheet:
+
+Connect to a data source
+From scratch with an idea
+Use a template
+In this task, you create a new app by connecting to a data source using the AppSheet UI. You use the spreadsheet that you set up in the previous task on Drive as the source of data for this app.
+
+Create the app
+Switch to the AppSheet UI in your other browser tab.
+
+On the My Apps page, click Create > App > Start with existing data.
+
+For App name, type Customer Contacts to name your app.
+
+For Category, select Customer Engagement from the list.
+
+Click Choose your data.
+
+Select data for your app
+In the Select data source dialog, select Google sheets.
+
+In the file picker, select the contacts from your My Drive folder on Google Drive, and click Select. This sheet was provisioned for the lab.
+
+Click Customize with AppSheet to go to the AppSheet editor.
+
+AppSheet creates the app and displays it in the AppSheet editor UI. The UI also provides a preview of the app running in an emulator which you can use to execute some of the app's functions.
+
+Click Check my progress to verify the objective.
+Create your first AppSheet app
+
+Task 2. Preview the app
+AppSheet has created your new app and connected it to the contacts spreadsheet that provides data for that app. The contacts app is a live, functional prototype that is connected to the contacts sheet on Google Drive.
+
+The AppSheet editor comprises of 3 main areas:
+
+Navigation bar: You use the left navigation bar to implement the app's functionality, including its data source connections and schema, the user experience (UX) and other behaviors. You will explore some of these topics in subsequent labs of this course.
+
+Main panel: The main panel in the AppSheet editor is where you configure settings for the app to implement its functionality, based on the option you select in the left navigation bar.
+
+App live previews: Here is where you view and test changes to your app's functionality as you design and implement features in your app.
+
+In this task, you use the app live preview to explore the basic functions of the contacts app.
+
+View contact information
+In the app live preview, scroll through the list of contacts that are displayed in the App.
+
+AppSheet automatically sorts the data by first and last name.
+
+Click the name of any contact.
+
+The app displays a detailed view of that contact's information that includes an email address and phone number.
+
+This data was automatically loaded from the Google sheet.
+
+Task 3. Modify contact information
+For the contact you selected, click the Edit icon pencil icon to edit that person's contact information.
+
+Change the first name and phone number of the contact and click Save.
+
+Verify that the name and phone number is updated on the contact details page in the app.
+
+Click the Back arrow back arrow icon to go back to the list of contacts.
+
+Verify that the updated name is shown on the contacts list page.
+
+Task 5. Add a new contact
+On the contact lists page in the live app preview, click the + icon to add a new contact.
+
+In the contact form, specify the following:
+
+Property
+
+Value
+
+ID
+
+51
+
+Email Address
+
+test.contact@gmail.com
+
+First Name
+
+Test
+
+Last Name
+
+Contact
+
+Phone
+
+1-100-234567
+
+Note: test.contact@gmail.com must be in the form. You can enter additional contacts as well.
+Click Save.
+
+On the contacts list page in the app, click the magnifying glass search icon.
+
+In the search box, enter the first or last name of the contact that you added in the previous step.
+
+Note: You can also search by email address or phone number.
+The list is filtered to only show contacts that match the search criteria.
+
+Click the Test Contact record to view details about the contact, and verify the information that is displayed.
+
+Click Check my progress to verify the objective.
+Add a new contact
+
+Task 6. Sync app data
+All the changes made so far in the previous task are local within the app and are automatically synced to the underlying data source used by the app.
+
+However, in some cases not all changes may immediately sync to the data source.
+
+In this task, you sync the data changes to the Google sheet used by the app and verify the changes on Google Drive.
+
+Synchronize your app data changes
+The live app preview displays the current number of data changes made to the app above Sync sync icon, since the last app sync event.
+
+Verify that the number displayed matches the changes made in the app in the previous task.
+
+Note: If a number is not displayed, then this indicates all data changes made in the app have been already synced.
+Click sync sync icon to synchronize the changes to the Google sheet on Google Drive.
+
+Task 7. Verify the data changes
+In a new browser tab, open MyDrive.
+
+Open the contacts sheet.
+
+Scroll to the bottom of the list to find the new contact that was added using the app.
+
+In the sheet, press Ctrl+F or Command+F to search for the contact that was modified using the app, and verify that the name and phone number is updated.
+
+Congratulations!
